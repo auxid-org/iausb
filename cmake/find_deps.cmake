@@ -3,7 +3,7 @@ include(FetchContent)
 FetchContent_Declare(
   LibUSB1
   GIT_REPOSITORY https://github.com/libusb/libusb-cmake
-  GIT_TAG v1.0.30-0
+  GIT_TAG c8477c10ac2ac6b1718d4d498e102b9f18b776f5 # v1.0.30-0
   SYSTEM
 )
 

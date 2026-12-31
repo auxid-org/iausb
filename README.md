@@ -28,6 +28,22 @@ IAUSB has no stable API yet, so pin a commit. It does bulk transfers only. macOS
 
 ## Quick start
 
+### Linking
+
+IAUSB has three interfaces. Which one you use depends on your compiler:
+
+| Your compiler | Interface | Link with |
+| --- | --- | --- |
+| Clang 21 or newer (22 on Windows), with C++20 or newer | C++ modules: `import iausb;` | `iausb` |
+| Any other C++ compiler, with C++17 or newer | [iausb.hpp](include/iausb/iausb.hpp), a header-only wrapper in standard C++ | `iausb::iausb` |
+| Any C compiler, with C99 or newer | [iausb.h](include/iausb/iausb.h), a plain C header | `iausb::iausb` |
+
+The modules are the first choice, because [Auxid's validator](https://github.com/auxid-org/auxid-cli) can check the code that uses them. Clang builds them together with your program, so both need the same C++ standard.
+
+The two headers use IAUSB as a shared library with a C API, so your compiler and C++ standard don't have to match the ones it was built with. Building that library still takes Clang. The C++ wrapper has the names and classes of the modules, and CI tests it with GCC and Microsoft's `cl`. Use either the modules or the wrapper in one file, not both. [C and other compilers](#c-and-other-compilers) shows how to install and use it.
+
+### A first program
+
 In a project made with `auxid new`, `auxid add package iausb` is all it takes. Otherwise:
 
 You need CMake 3.28 or newer, Ninja, and Clang 21 or newer (22 on Windows). Other compilers can use the [C API](#c-and-other-compilers). On Linux, install `libudev-dev` too.
